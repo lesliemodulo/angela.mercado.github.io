@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AngelitaShopp — Tecnología & Estilo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --primary:#C2185B;
+  --primary-dark:#880E4F;
+  --primary-light:#FDF4F2;
+  --primary-mid:#D4857A;
+  --accent:#D81B60;
+  --gold:#D81B60;
+  --gold-light:#FDF4F2;
+  --dark:#111111;
+  --dark2:#1A1A1A;
+  --dark3:#222222;
+  --charcoal:#222222;
+  --text:#111111;
+  --text-mid:#333333;
+  --text-light:#888888;
+  --bg:#FFFFFF;
+  --card-bg:#FFFFFF;
+  --border:#F8BBD0;
+  --border-dark:#F48FB1;
+  --radius:12px;
+  --radius-lg:16px;
+  --shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 12px rgba(0,0,0,0.04);
+  --shadow-hover:0 8px 28px rgba(168,90,80,0.18),0 2px 8px rgba(0,0,0,0.08);
+  --shadow-card:0 1px 2px rgba(0,0,0,0.05),0 2px 8px rgba(0,0,0,0.03);
+}
+body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);}
+
+/* ── NAV ── */
+nav{
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  color:white;padding:0 40px;height:66px;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:900;
+  border-bottom:1px solid rgba(196,118,106,0.18);
+  box-shadow:0 2px 24px rgba(0,0,0,0.4);
+}
+.logo{
+  font-size:20px;font-weight:900;letter-spacing:-0.8px;
+  display:flex;align-items:center;gap:10px;color:white;
+}
+.logo-icon{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,var(--gold),var(--primary));
+  border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+  box-shadow:0 2px 10px rgba(196,118,106,0.4);
+}
+.logo-text{color:white;font-weight:900;letter-spacing:-0.5px;}
+.logo-text span{
+  background:linear-gradient(90deg,var(--gold),#F0BEB6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.cart-btn{
+  cursor:pointer;font-size:13px;font-weight:700;
+  background:rgba(232,165,152,0.08);
+  border:1px solid rgba(196,118,106,0.3);
+  padding:9px 20px;border-radius:10px;
+  color:white;transition:all 0.2s;letter-spacing:0.2px;
+  display:flex;align-items:center;gap:8px;
+}
+.cart-btn:hover{
+  background:linear-gradient(135deg,var(--gold),var(--primary));
+  border-color:var(--gold);
+  box-shadow:0 4px 16px rgba(196,118,106,0.35);
+  transform:translateY(-1px);
+}
+.badge{
+  background:var(--gold);color:var(--dark);border-radius:6px;
+  min-width:20px;height:20px;padding:0 5px;font-size:11px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+
+/* ── HERO ── */
+.hero{
+  padding:0;text-align:center;position:relative;overflow:hidden;
+  background:#FFFFFF;
+}
+.hero-banner-img{
+  width:100%;display:block;max-height:340px;object-fit:cover;object-position:center;
+}
+.hero-pills{
+  display:flex;justify-content:center;gap:10px;
+  padding:16px 20px;flex-wrap:wrap;
+  background:#FFFFFF;border-bottom:1px solid #EDD8D0;
+}
+.hero-pill{
+  background:rgba(255,255,255,0.95);
+  border:1px solid rgba(196,118,106,0.3);
+  border-radius:100px;padding:8px 18px;font-size:12px;
+  color:#A85A50;font-weight:600;
+  display:flex;align-items:center;gap:6px;
+  transition:all 0.2s;
+}
+.hero-pill:hover{
+  background:white;
+  border-color:rgba(196,118,106,0.4);
+  box-shadow:0 2px 10px rgba(196,118,106,0.12);
+}
+.hero-tag,.hero h1,.hero h1 em,.hero p{display:none;}
+
+/* ── BUSCADOR ── */
+.search-bar{
+  padding:16px 40px;background:white;
+  border-bottom:1px solid var(--border);display:flex;gap:10px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+.search-bar input{
+  flex:1;padding:12px 18px;border:1.5px solid var(--border);
+  border-radius:var(--radius);font-size:14px;font-family:inherit;color:var(--text);
+  transition:all 0.2s;background:#FFFFFF;
+}
+.search-bar input:focus{
+  outline:none;border-color:var(--gold);background:white;
+  box-shadow:0 0 0 3px rgba(196,118,106,0.1);
+}
+.search-bar input::placeholder{color:#AAA;}
+.search-bar button{
+  padding:12px 26px;background:linear-gradient(135deg,var(--gold),var(--primary));
+  border:none;border-radius:var(--radius);font-weight:700;cursor:pointer;color:white;
+  font-family:inherit;font-size:14px;transition:all 0.2s;letter-spacing:0.2px;
+  box-shadow:0 2px 10px rgba(196,118,106,0.25);
+}
+.search-bar button:hover{
+  background:linear-gradient(135deg,var(--primary-mid),var(--primary-dark));
+  box-shadow:0 4px 16px rgba(196,118,106,0.4);
+}
+
+/* ── FILTROS ── */
+.filtros{
+  padding:12px 40px;display:flex;gap:6px;overflow-x:auto;
+  background:white;border-bottom:1px solid #EDD8D0;
+}
+.filtros::-webkit-scrollbar{height:2px;}
+.filtros::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px;}
+.filtro-btn{
+  padding:7px 16px;border-radius:8px;border:1.5px solid var(--border);
+  background:white;cursor:pointer;font-size:12.5px;font-weight:600;
+  white-space:nowrap;transition:all 0.2s;color:var(--text-light);font-family:inherit;
+  display:flex;align-items:center;gap:5px;
+}
+.filtro-btn:hover{border-color:var(--gold);color:var(--primary);background:var(--gold-light);}
+.filtro-btn.active{
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  color:var(--gold);border-color:var(--dark);
+  box-shadow:0 2px 10px rgba(196,118,106,0.2);
+}
+
+/* ── MARCAS ── */
+.marcas-section{padding:28px 40px 0;}
+.marcas-section h2{
+  font-size:16px;font-weight:800;color:var(--text);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.marcas-section h2 .sec-icon{
+  width:28px;height:28px;
+  background:linear-gradient(135deg,var(--gold-light),#F5D8D2);
+  color:#A85A50;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.marcas-grid{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;}
+.marcas-grid::-webkit-scrollbar{height:2px;}
+.marcas-grid::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px;}
+.marca-chip{
+  padding:8px 18px;background:white;border-radius:8px;
+  box-shadow:var(--shadow-card);cursor:pointer;
+  font-weight:700;font-size:12.5px;white-space:nowrap;
+  border:1.5px solid transparent;transition:all 0.22s;color:var(--text-mid);
+}
+.marca-chip:hover{border-color:var(--gold);color:#A85A50;background:var(--gold-light);transform:translateY(-1px);}
+.marca-chip.active{
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  color:var(--gold);border-color:var(--dark);
+  box-shadow:0 2px 10px rgba(196,118,106,0.2);
+}
+
+/* ── PROMO BANNER ── */
+.promo-banner{
+  margin:24px 40px 0;
+  background:linear-gradient(135deg,#111111 0%,#1A1A1A 50%,#222222 100%);
+  border-radius:var(--radius-lg);
+  padding:24px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  border:1px solid rgba(196,118,106,0.3);
+  overflow:hidden;position:relative;
+}
+.promo-banner::before{
+  content:"";position:absolute;right:-60px;top:-60px;
+  width:220px;height:220px;
+  background:radial-gradient(circle,rgba(196,118,106,0.12),transparent 70%);
+  border-radius:50%;
+}
+.promo-banner-text h3{
+  color:var(--gold);font-size:20px;font-weight:900;letter-spacing:-0.3px;margin-bottom:5px;
+}
+.promo-banner-text p{color:rgba(255,255,255,0.6);font-size:13px;line-height:1.5;}
+.promo-badge{
+  background:linear-gradient(135deg,var(--gold),var(--accent));
+  color:var(--dark);font-size:22px;font-weight:900;
+  padding:14px 22px;border-radius:12px;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(196,118,106,0.4);letter-spacing:-0.5px;
+  flex-shrink:0;
+}
+
+/* ── SECCIONES ── */
+.seccion{padding:28px 40px;}
+.seccion-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
+.seccion-header h2{
+  font-size:19px;font-weight:800;color:var(--text);
+  display:flex;align-items:center;gap:10px;letter-spacing:-0.3px;
+}
+.seccion-header h2 .sec-icon{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  background:linear-gradient(135deg,var(--gold-light),#F0CEC8);
+  border:1px solid rgba(196,118,106,0.3);
+}
+.ver-mas{
+  font-size:12.5px;color:#A85A50;cursor:pointer;font-weight:700;
+  border:1.5px solid var(--border-dark);background:var(--gold-light);
+  font-family:inherit;padding:7px 15px;border-radius:8px;transition:all 0.2s;
+  display:flex;align-items:center;gap:4px;letter-spacing:0.2px;
+}
+.ver-mas:hover{
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  color:var(--gold);border-color:var(--dark);
+}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;}
+
+/* ── CARD ── */
+.card{
+  background:var(--card-bg);border-radius:var(--radius-lg);
+  padding:0;box-shadow:var(--shadow-card);
+  transition:all 0.28s cubic-bezier(0.25,0.46,0.45,0.94);
+  cursor:pointer;position:relative;overflow:hidden;
+  border:1px solid var(--border);
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-hover);
+  border-color:rgba(196,118,106,0.3);
+}
+.card-img-wrap{position:relative;overflow:hidden;height:182px;background:#FFFFFF;}
+.card-img-wrap img{
+  width:100%;height:182px;object-fit:cover;display:block;
+  transition:all 0.5s ease;
+}
+.card:hover .card-img-wrap img{transform:scale(1.06);}
+.card-badge{
+  position:absolute;top:10px;left:10px;
+  background:linear-gradient(135deg,#111111,#222222);color:var(--gold);
+  font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:6px;
+  letter-spacing:0.8px;border:1px solid rgba(196,118,106,0.3);
+}
+.card-new{
+  position:absolute;top:10px;right:10px;
+  background:linear-gradient(135deg,var(--gold),var(--accent));
+  color:var(--dark);font-size:10px;font-weight:800;
+  padding:3px 9px;border-radius:6px;letter-spacing:0.5px;
+}
+.card-body{padding:14px 16px 16px;}
+.card-marca{
+  font-size:10px;color:#A85A50;margin-bottom:4px;
+  text-transform:uppercase;letter-spacing:1.8px;font-weight:700;
+}
+.card-nombre{
+  font-size:14px;font-weight:700;color:var(--text);
+  margin-bottom:6px;line-height:1.4;
+}
+.card-estrellas{
+  color:var(--gold);font-size:11.5px;margin:5px 0;
+  display:flex;align-items:center;gap:3px;
+}
+.card-estrellas span{color:var(--text-light);font-size:11px;font-weight:500;}
+.card-precio{color:var(--dark);font-size:19px;font-weight:800;letter-spacing:-0.5px;}
+.card-precio-original{
+  color:var(--text-light);font-size:12px;
+  text-decoration:line-through;margin-left:5px;
+}
+.btn-add{
+  width:100%;padding:10px;margin-top:12px;border:none;
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  cursor:pointer;border-radius:9px;
+  font-weight:700;font-size:12.5px;color:var(--gold);
+  transition:all 0.22s;font-family:inherit;letter-spacing:0.3px;
+  border:1px solid rgba(196,118,106,0.3);
+}
+.btn-add:hover{
+  background:linear-gradient(135deg,var(--gold),var(--primary));
+  color:var(--dark);border-color:transparent;
+  box-shadow:0 4px 14px rgba(196,118,106,0.35);
+}
+
+/* ── CARRITO ── */
+.cart-panel{
+  position:fixed;right:-440px;top:0;width:400px;height:100%;
+  background:white;box-shadow:-4px 0 40px rgba(0,0,0,0.14);
+  padding:28px;transition:right 0.32s cubic-bezier(0.25,0.46,0.45,0.94);
+  overflow-y:auto;z-index:1000;
+}
+.cart-panel.active{right:0;}
+.cart-panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;padding-bottom:16px;
+  border-bottom:1.5px solid var(--border);
+}
+.cart-panel h2{font-size:17px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px;}
+.cart-item{
+  display:flex;align-items:center;
+  margin-bottom:10px;padding:11px 12px;
+  background:#FFFFFF;border-radius:10px;
+  gap:8px;border:1px solid var(--border);
+}
+.cart-item span{flex:1;color:var(--text-mid);font-weight:500;font-size:13px;line-height:1.35;}
+.item-price{font-weight:800;color:var(--text);font-size:13px;white-space:nowrap;}
+.btn-remove{
+  background:white;color:#CC3333;border:1.5px solid #FFCCD0;border-radius:7px;
+  padding:5px 9px;cursor:pointer;font-size:13px;font-weight:700;
+  transition:all 0.2s;flex-shrink:0;
+}
+.btn-remove:hover{background:#CC3333;color:white;border-color:#CC3333;}
+.total-box{
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  border-radius:12px;padding:18px;margin:18px 0;
+  border:1px solid rgba(196,118,106,0.15);
+}
+.resumen-item{
+  display:flex;justify-content:space-between;font-size:13px;
+  padding:5px 0;color:rgba(255,255,255,0.5);
+}
+.resumen-item .free{color:var(--gold);font-weight:700;}
+.resumen-total{
+  display:flex;justify-content:space-between;font-size:18px;
+  font-weight:900;border-top:1px solid rgba(196,118,106,0.2);
+  padding-top:13px;margin-top:10px;color:white;letter-spacing:-0.3px;
+}
+.resumen-total span:last-child{color:var(--gold);}
+.btn-pagar{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--gold),var(--primary));border:none;
+  border-radius:11px;font-size:15px;font-weight:800;
+  cursor:pointer;margin-top:10px;color:var(--dark);transition:all 0.2s;
+  font-family:inherit;box-shadow:0 4px 18px rgba(196,118,106,0.35);
+  letter-spacing:0.2px;
+}
+.btn-pagar:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(196,118,106,0.45);}
+.btn-pagar:disabled{background:#D0CCBD;cursor:not-allowed;color:#999;box-shadow:none;transform:none;}
+.btn-vaciar{
+  width:100%;padding:11px;background:white;border:1.5px solid var(--border);
+  border-radius:11px;font-size:13.5px;cursor:pointer;margin-top:8px;
+  color:var(--text-light);font-family:inherit;transition:all 0.2s;font-weight:600;
+}
+.btn-vaciar:hover{background:#FEF2F2;border-color:#FFCCD0;color:#CC3333;}
+.overlay-bg{
+  display:none;position:fixed;inset:0;
+  background:rgba(10,10,10,0.55);z-index:998;backdrop-filter:blur(3px);
+}
+.overlay-bg.active{display:block;}
+
+/* ── MODALES ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(10,10,10,0.65);z-index:1100;
+  justify-content:center;align-items:center;
+  backdrop-filter:blur(8px);
+}
+.modal-overlay.active{display:flex;}
+.modal{
+  background:white;border-radius:22px;padding:34px;
+  width:95%;max-width:480px;max-height:90vh;overflow-y:auto;
+  box-shadow:0 32px 80px rgba(0,0,0,0.28),0 4px 16px rgba(0,0,0,0.1);
+}
+.modal h2{
+  text-align:center;margin-bottom:24px;
+  color:var(--text);font-size:20px;font-weight:900;letter-spacing:-0.3px;
+}
+.modal h3{
+  color:#A85A50;font-size:10px;text-transform:uppercase;
+  letter-spacing:1.6px;margin:20px 0 12px;font-weight:800;
+  border-bottom:1.5px solid var(--border);padding-bottom:8px;
+}
+
+/* ── MODAL PRODUCTO ── */
+.modal-prod{max-width:560px;}
+.modal-prod-img{
+  width:100%;height:280px;object-fit:cover;
+  border-radius:var(--radius-lg);margin-bottom:20px;background:#FFFFFF;
+}
+.modal-prod-marca{
+  font-size:11px;color:#A85A50;text-transform:uppercase;
+  letter-spacing:1.8px;font-weight:700;margin-bottom:4px;
+}
+.modal-prod-nombre{font-size:23px;font-weight:900;color:var(--text);margin:0 0 7px;letter-spacing:-0.4px;}
+.modal-prod-estrellas{color:var(--gold);margin-bottom:10px;font-size:14px;}
+.modal-prod-precio{font-size:31px;font-weight:900;color:var(--text);margin-bottom:4px;letter-spacing:-0.8px;}
+.modal-prod-precio-orig{font-size:14px;color:var(--text-light);text-decoration:line-through;margin-bottom:16px;}
+.modal-prod-desc{font-size:14px;color:var(--text-light);line-height:1.8;margin-bottom:18px;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+.tag{
+  background:var(--gold-light);border-radius:100px;padding:5px 13px;
+  font-size:12px;color:#A85A50;font-weight:600;
+  border:1px solid rgba(196,118,106,0.3);
+}
+.btn-agregar-modal{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,#111111,#1A1A1A);border:none;
+  border-radius:11px;font-size:15px;font-weight:800;cursor:pointer;
+  color:var(--gold);transition:all 0.22s;font-family:inherit;letter-spacing:0.2px;
+  border:1px solid rgba(196,118,106,0.3);
+}
+.btn-agregar-modal:hover{
+  background:linear-gradient(135deg,var(--gold),var(--primary));
+  color:var(--dark);border-color:transparent;
+  box-shadow:0 6px 22px rgba(196,118,106,0.4);
+}
+.btn-cerrar-prod{
+  width:100%;padding:12px;background:#FFFFFF;border:1.5px solid var(--border);
+  border-radius:11px;font-size:14px;cursor:pointer;margin-top:10px;
+  color:var(--text-light);font-family:inherit;transition:all 0.2s;font-weight:600;
+}
+.btn-cerrar-prod:hover{background:var(--bg);}
+
+/* ── FORM PAGO ── */
+.card-preview{
+  background:linear-gradient(135deg,#0D0D0D 0%,#3A2420 50%,#4A2E28 100%);
+  border-radius:var(--radius-lg);padding:24px;color:white;
+  margin-bottom:20px;position:relative;min-height:145px;
+  box-shadow:0 10px 32px rgba(0,0,0,0.4);overflow:hidden;
+  border:1px solid rgba(196,118,106,0.15);
+}
+.card-preview::before{
+  content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;
+  background:radial-gradient(circle,rgba(196,118,106,0.12),transparent 70%);border-radius:50%;
+}
+.card-chip{
+  width:38px;height:28px;
+  background:linear-gradient(135deg,#C4766A,#F0BEB6,#A85A50);
+  border-radius:5px;margin-bottom:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.card-number-preview{
+  font-size:17px;letter-spacing:3.5px;font-family:monospace;
+  margin-bottom:16px;opacity:0.95;color:white;
+}
+.card-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+.card-label{font-size:9px;opacity:0.5;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;color:var(--gold);}
+.card-value{font-size:13.5px;font-weight:700;letter-spacing:0.3px;}
+.card-brand{position:absolute;right:20px;top:20px;font-size:13px;font-weight:700;opacity:0.85;color:#F0BEB6;letter-spacing:0.5px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:11px;color:var(--text-light);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;}
+.form-group input{
+  width:100%;padding:12px 14px;border:1.5px solid var(--border);
+  border-radius:10px;font-size:15px;transition:all 0.2s;font-family:inherit;
+  color:var(--text);background:#FFFFFF;
+}
+.form-group input:focus{
+  outline:none;border-color:var(--gold);background:white;
+  box-shadow:0 0 0 3px rgba(196,118,106,0.1);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.error-msg{color:#CC3333;font-size:12px;margin-top:4px;display:none;font-weight:500;}
+.modal-btns{display:flex;gap:10px;margin-top:22px;}
+.btn-confirmar{
+  flex:1;padding:14px;
+  background:linear-gradient(135deg,var(--gold),var(--primary));border:none;
+  border-radius:11px;font-size:14.5px;font-weight:800;cursor:pointer;
+  color:var(--dark);transition:all 0.2s;font-family:inherit;
+  box-shadow:0 4px 14px rgba(196,118,106,0.3);letter-spacing:0.2px;
+}
+.btn-confirmar:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(196,118,106,0.4);}
+.btn-cancelar{
+  flex:1;padding:14px;background:#FFFFFF;border:1.5px solid var(--border);
+  border-radius:11px;font-size:14.5px;cursor:pointer;
+  color:var(--text-light);font-family:inherit;transition:all 0.2s;font-weight:600;
+}
+.btn-cancelar:hover{background:var(--bg);}
+
+/* ── ÉXITO ── */
+.success-modal{text-align:center;}
+.success-icon{font-size:62px;margin:8px 0 16px;}
+.success-badge{
+  display:inline-block;background:var(--gold-light);color:#A85A50;
+  border-radius:100px;padding:5px 18px;font-size:11.5px;font-weight:800;
+  letter-spacing:0.8px;text-transform:uppercase;margin-bottom:8px;
+  border:1px solid rgba(196,118,106,0.3);
+}
+.success-modal h2{color:var(--text);font-size:22px;font-weight:900;margin-bottom:6px;}
+.exito-detalle{
+  background:var(--gold-light);border-radius:12px;padding:16px;
+  margin:16px 0;text-align:left;font-size:13px;
+  border:1px solid rgba(196,118,106,0.3);color:var(--text-mid);line-height:1.9;
+}
+.btn-descargar{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  color:var(--gold);border:none;border-radius:11px;font-size:15px;font-weight:800;
+  cursor:pointer;margin-top:16px;transition:all 0.2s;font-family:inherit;
+  border:1px solid rgba(196,118,106,0.3);
+  box-shadow:0 4px 14px rgba(0,0,0,0.2);
+}
+.btn-descargar:hover{
+  background:linear-gradient(135deg,var(--gold),var(--primary));
+  color:var(--dark);border-color:transparent;
+  box-shadow:0 6px 22px rgba(196,118,106,0.4);
+}
+.btn-continuar{
+  width:100%;padding:12px;background:#FFFFFF;border:1.5px solid var(--border);
+  border-radius:11px;font-size:14px;cursor:pointer;margin-top:8px;
+  color:var(--text-light);font-family:inherit;transition:all 0.2s;font-weight:600;
+}
+.btn-continuar:hover{background:var(--bg);}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(90px);
+  background:var(--dark);color:var(--gold);padding:12px 24px;
+  border-radius:100px;font-size:13.5px;font-weight:600;
+  z-index:2000;transition:all 0.38s cubic-bezier(0.34,1.56,0.64,1);opacity:0;
+  box-shadow:0 8px 28px rgba(0,0,0,0.3);display:flex;align-items:center;gap:8px;
+  border:1px solid rgba(196,118,106,0.25);
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ── DIVIDER ── */
+.section-divider{
+  height:1px;background:linear-gradient(90deg,transparent,var(--border-dark),transparent);
+  margin:0 40px;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:linear-gradient(135deg,#111111,#1A1A1A);
+  border-top:1px solid rgba(196,118,106,0.12);
+  color:rgba(255,255,255,0.4);
+  text-align:center;padding:44px 40px;margin-top:60px;font-size:13px;
+}
+.footer-top{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:40px;
+  margin-bottom:32px;
+}
+.footer-col{text-align:left;}
+.footer-col h4{
+  color:var(--gold);font-size:11px;text-transform:uppercase;
+  letter-spacing:1.5px;font-weight:700;margin-bottom:12px;
+}
+.footer-col a{
+  display:block;color:rgba(255,255,255,0.45);text-decoration:none;
+  font-size:13px;margin-bottom:7px;transition:color 0.2s;font-weight:400;
+}
+.footer-col a:hover{color:rgba(255,255,255,0.8);}
+footer .footer-logo{
+  font-size:19px;font-weight:900;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  color:white;letter-spacing:-0.3px;
+}
+footer .footer-logo .logo-icon{width:30px;height:30px;font-size:14px;border-radius:8px;}
+footer .footer-logo span{
+  background:linear-gradient(90deg,var(--gold),#F0BEB6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+footer .footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding-top:20px;margin-top:8px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+footer .footer-pills{
+  display:flex;justify-content:center;gap:16px;margin:14px 0;flex-wrap:wrap;
+}
+footer .footer-pill{
+  display:flex;align-items:center;gap:6px;
+  color:rgba(255,255,255,0.45);font-size:12.5px;
+}
+
+/* ── SIN RESULTADOS ── */
+#sinResultados{
+  color:var(--text-light);text-align:center;padding:56px;
+  font-size:15px;font-weight:500;
+}
+
+@media(max-width:600px){
+  .hero{padding:44px 20px 36px;}
+  .hero h1{font-size:28px;}
+  .seccion{padding:18px 16px;}
+  .marcas-section{padding:18px 16px 0;}
+  .filtros{padding:10px 16px;}
+  .search-bar{padding:12px 16px;}
+  nav{padding:0 20px;}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+  .promo-banner{margin:18px 16px 0;flex-direction:column;gap:16px;text-align:center;}
+  .section-divider{margin:0 16px;}
+  footer{padding:36px 20px;}
+  .footer-top{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <span class="logo-text">Angelita<span>Shopp</span></span>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Carrito <span class="badge" id="cart-count">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img class="hero-banner-img" src="https://share.zapia.com/3vsvo8spj4mnhl9penkf3h" alt="AngelitaShopp — Tu estilo, tu mundo">
+  <div class="hero-pills">
+    <span class="hero-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Envío gratis
+    </span>
+    <span class="hero-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Pago 100% seguro
+    </span>
+    <span class="hero-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Comprobante PDF
+    </span>
+    <span class="hero-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      +50 productos premium
+    </span>
+  </div>
+</div>
+
+<!-- BUSCADOR -->
+<div class="search-bar">
+  <input type="text" id="buscador" placeholder="Buscar productos, marcas o categorías..." oninput="buscar()">
+  <button onclick="buscar()">Buscar</button>
+</div>
+
+<!-- FILTROS -->
+<div class="filtros">
+  <button class="filtro-btn active" onclick="filtrar('todos',this)">Todos</button>
+  <button class="filtro-btn" onclick="filtrar('gaming',this)">Gaming</button>
+  <button class="filtro-btn" onclick="filtrar('celulares',this)">Celulares</button>
+  <button class="filtro-btn" onclick="filtrar('laptops',this)">Laptops</button>
+  <button class="filtro-btn" onclick="filtrar('audio',this)">Audio</button>
+  <button class="filtro-btn" onclick="filtrar('hogar',this)">Hogar</button>
+  <button class="filtro-btn" onclick="filtrar('fotografia',this)">Fotografía</button>
+  <button class="filtro-btn" onclick="filtrar('oficina',this)">Oficina</button>
+  <button class="filtro-btn" onclick="filtrar('deporte',this)">Deporte</button>
+  <button class="filtro-btn" onclick="filtrar('belleza',this)">Belleza</button>
+  <button class="filtro-btn" onclick="filtrar('moda',this)">Moda</button>
+  <button class="filtro-btn" onclick="filtrar('accesorios',this)">Accesorios</button>
+</div>
+
+<!-- MARCAS -->
+<div class="marcas-section" id="seccionMarcas">
+  <h2>
+    <span class="sec-icon">◈</span>
+    Comprar por marca
+  </h2>
+  <div class="marcas-grid">
+    <div class="marca-chip" onclick="filtrarMarca('Samsung',this)">Samsung</div>
+    <div class="marca-chip" onclick="filtrarMarca('Apple',this)">Apple</div>
+    <div class="marca-chip" onclick="filtrarMarca('Sony',this)">Sony</div>
+    <div class="marca-chip" onclick="filtrarMarca('HP',this)">HP</div>
+    <div class="marca-chip" onclick="filtrarMarca('JBL',this)">JBL</div>
+    <div class="marca-chip" onclick="filtrarMarca('Canon',this)">Canon</div>
+    <div class="marca-chip" onclick="filtrarMarca('Logitech',this)">Logitech</div>
+    <div class="marca-chip" onclick="filtrarMarca('Xiaomi',this)">Xiaomi</div>
+    <div class="marca-chip" onclick="filtrarMarca('Razer',this)">Razer</div>
+    <div class="marca-chip" onclick="filtrarMarca('Asus',this)">Asus</div>
+    <div class="marca-chip" onclick="filtrarMarca('LG',this)">LG</div>
+    <div class="marca-chip" onclick="filtrarMarca('Bose',this)">Bose</div>
+    <div class="marca-chip" onclick="filtrarMarca('Anker',this)">Anker</div>
+    <div class="marca-chip" onclick="filtrarMarca('GoPro',this)">GoPro</div>
+    <div class="marca-chip" onclick="filtrarMarca('Dyson',this)">Dyson</div>
+    <div class="marca-chip" onclick="filtrarMarca('Garmin',this)">Garmin</div>
+    <div class="marca-chip" onclick="filtrarMarca('DJI',this)">DJI</div>
+  </div>
+</div>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner" id="promoBanner">
+  <div class="promo-banner-text">
+    <h3>Semana de ofertas AngelitaShopp</h3>
+    <p>Descuentos exclusivos en las mejores marcas del mercado.<br>Solo por tiempo limitado — no te quedes sin el tuyo.</p>
+  </div>
+  <div class="promo-badge">Hasta −40%</div>
+</div>
+
+<!-- OFERTAS DEL DÍA -->
+<div class="seccion" id="secOferta">
+  <div class="seccion-header">
+    <h2>
+      <span class="sec-icon">◆</span>
+      Ofertas destacadas
+    </h2>
+    <button class="ver-mas" onclick="filtrar('todos',document.querySelector('.filtro-btn'))">Ver todo →</button>
+  </div>
+  <div class="grid" id="gridOfertas"></div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- TODOS LOS PRODUCTOS -->
+<div class="seccion" id="secTodos">
+  <div class="seccion-header">
+    <h2 id="tituloSeccion">
+      <span class="sec-icon" id="secIconTodos">◇</span>
+      Todos los productos
+    </h2>
+  </div>
+  <div class="grid" id="gridTodos"></div>
+  <p id="sinResultados" style="display:none;">No se encontraron productos.</p>
+</div>
+
+<!-- PANEL CARRITO -->
+<div class="overlay-bg" id="overlayBg" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-panel-header">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Tu carrito
+    </h2>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total-box">
+    <div class="resumen-item"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <div class="resumen-item"><span>Envío</span><span class="free">GRATIS</span></div>
+    <div class="resumen-total"><span>Total</span><span>$<span id="total">0</span></span></div>
+  </div>
+  <button class="btn-pagar" onclick="abrirPago()" id="btnPagar" disabled>Proceder al pago →</button>
+  <button class="btn-vaciar" onclick="vaciar()">Vaciar carrito</button>
+</div>
+
+<!-- MODAL DETALLE PRODUCTO -->
+<div class="modal-overlay" id="modalProducto">
+  <div class="modal modal-prod">
+    <img id="mpImg" class="modal-prod-img" src="" alt="">
+    <div class="modal-prod-marca" id="mpMarca"></div>
+    <div class="modal-prod-nombre" id="mpNombre"></div>
+    <div class="modal-prod-estrellas" id="mpEstrellas"></div>
+    <div class="modal-prod-precio" id="mpPrecio"></div>
+    <div class="modal-prod-precio-orig" id="mpPrecioOrig"></div>
+    <div class="tags" id="mpTags"></div>
+    <div class="modal-prod-desc" id="mpDesc"></div>
+    <button class="btn-agregar-modal" id="mpBtnAgregar">Agregar al carrito</button>
+    <button class="btn-cerrar-prod" onclick="cerrarProducto()">← Seguir viendo</button>
+  </div>
+</div>
+
+<!-- MODAL PAGO -->
+<div class="modal-overlay" id="modalPago">
+  <div class="modal">
+    <h2>Pago seguro</h2>
+    <div class="card-preview">
+      <div class="card-brand" id="cardBrand">TARJETA</div>
+      <div class="card-chip"></div>
+      <div class="card-number-preview" id="numPreview">•••• •••• •••• ••••</div>
+      <div class="card-bottom">
+        <div><div class="card-label">Titular</div><div class="card-value" id="titularPreview">NOMBRE APELLIDO</div></div>
+        <div><div class="card-label">Vence</div><div class="card-value" id="fechaPreview">MM/AA</div></div>
+      </div>
+    </div>
+    <h3>Datos del titular</h3>
+    <div class="form-group">
+      <label>Nombre completo del titular</label>
+      <input type="text" id="titular" placeholder="Como aparece en la tarjeta" oninput="actualizarPreview()" maxlength="26">
+      <div class="error-msg" id="err-titular">Ingresa el nombre del titular</div>
+    </div>
+    <div class="form-group">
+      <label>Correo electrónico</label>
+      <input type="email" id="email" placeholder="nombre@dominio.com">
+      <div class="error-msg" id="err-email">Ingresa un correo válido</div>
+    </div>
+    <h3>Datos de la tarjeta</h3>
+    <div class="form-group">
+      <label>Número de tarjeta</label>
+      <input type="text" id="numTarjeta" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatearNumero(this)">
+      <div class="error-msg" id="err-num">Número inválido (16 dígitos)</div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Vencimiento</label>
+        <input type="text" id="fechaVenc" placeholder="MM/AA" maxlength="5" oninput="formatearFecha(this)">
+        <div class="error-msg" id="err-fecha">Fecha inválida</div>
+      </div>
+      <div class="form-group">
+        <label>CVV / CVC</label>
+        <input type="text" id="cvv" placeholder="•••" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')">
+        <div class="error-msg" id="err-cvv">CVV inválido</div>
+      </div>
+    </div>
+    <h3>Resumen del pedido</h3>
+    <div id="resumenModal"></div>
+    <div class="modal-btns">
+      <button class="btn-cancelar" onclick="cerrarPago()">Cancelar</button>
+      <button class="btn-confirmar" onclick="procesarPago()">Confirmar pago</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ÉXITO -->
+<div class="modal-overlay" id="modalExito">
+  <div class="modal success-modal">
+    <div class="success-icon">✦</div>
+    <div class="success-badge">Pago aprobado</div>
+    <h2>¡Compra exitosa!</h2>
+    <p style="color:#777;margin:6px 0;font-size:14px;">Tu pedido fue procesado correctamente.</p>
+    <div class="exito-detalle" id="exitoDetalle"></div>
+    <button class="btn-descargar" onclick="descargarComprobante()">Descargar comprobante PDF</button>
+    <button class="btn-continuar" onclick="cerrarExito()">Seguir comprando</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-icon">✦</div>
+    Angelita<span>Shopp</span>
+  </div>
+  <div class="footer-pills">
+    <span class="footer-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Envío gratis a todo México
+    </span>
+    <span class="footer-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Pago 100% seguro
+    </span>
+    <span class="footer-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.36 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+      Soporte 24/7
+    </span>
+  </div>
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>AngelitaShopp</h4>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Blog</a>
+      <a href="#">Trabaja con nosotros</a>
+    </div>
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <a href="#">Centro de soporte</a>
+      <a href="#">Rastrear pedido</a>
+      <a href="#">Devoluciones</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AngelitaShopp — Todos los derechos reservados</span>
+  </div>
+</footer>
+
+<script>
+var datosPago={};
+var productoActual=null;
+var carrito=JSON.parse(localStorage.getItem("carrito_angelita"))||[];
+var filtroActivo="todos";
+var marcaActiva="";
+
+var productos=[
+  /* ── GAMING ── */
+  {id:1,nombre:"PlayStation 5 Slim",marca:"Sony",cat:"gaming",precio:12999,precioOrig:14999,estrellas:5,oferta:true,nuevo:false,
+   desc:"Consola de nueva generación con SSD ultrarrápido, ray tracing en tiempo real, audio 3D Tempest y control DualSense con retroalimentación háptica. Hasta 4K a 120fps.",
+   tags:["4K 120fps","SSD Ultra","Audio 3D","DualSense"],
+   img:"https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:2,nombre:"Xbox Series X",marca:"Microsoft",cat:"gaming",precio:13499,precioOrig:0,estrellas:5,oferta:false,nuevo:false,
+   desc:"La consola Xbox más potente. 12 teraflops de potencia, SSD de alta velocidad, compatibilidad retroactiva con miles de juegos y Game Pass integrado.",
+   tags:["12 Teraflops","SSD NVMe","Retrocompatible","Game Pass"],
+   img:"https://images.pexels.com/photos/9072219/pexels-photo-9072219.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:3,nombre:"Silla Gamer Ergonómica",marca:"Razer",cat:"gaming",precio:3499,precioOrig:4200,estrellas:4,oferta:true,nuevo:false,
+   desc:"Silla ergonómica con soporte lumbar ajustable, reposabrazos 4D, reclinable hasta 180 grados y tapizado de cuero PU transpirable. Soporte hasta 150kg.",
+   tags:["Ergonómica","Reclinable 180°","Reposabrazos 4D","Cuero PU"],
+   img:"https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:4,nombre:"Teclado Mecánico RGB",marca:"Razer",cat:"gaming",precio:1299,precioOrig:1599,estrellas:5,oferta:true,nuevo:false,
+   desc:"Teclado mecánico TKL con switches Razer Green, retroiluminación Chroma RGB por tecla, construcción de aluminio y cable USB-C desmontable.",
+   tags:["Chroma RGB","Mecánico","USB-C","TKL Compacto"],
+   img:"https://images.pexels.com/photos/1714205/pexels-photo-1714205.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:5,nombre:"Mouse Gamer DeathAdder V3",marca:"Razer",cat:"gaming",precio:899,precioOrig:1100,estrellas:5,oferta:false,nuevo:true,
+   desc:"Mouse con sensor óptico Focus Pro de 30,000 DPI, 8 botones programables, iluminación Chroma RGB y conectividad HyperSpeed inalámbrica.",
+   tags:["30,000 DPI","Chroma RGB","Inalámbrico","8 botones"],
+   img:"https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:6,nombre:"Monitor Gaming 27'' QHD",marca:"Asus",cat:"gaming",precio:4999,precioOrig:6200,estrellas:5,oferta:true,nuevo:false,
+   desc:"Monitor IPS QHD de 27 pulgadas, 165Hz de frecuencia, 1ms de respuesta, G-Sync compatible, HDR400 y ángulo de visión de 178 grados.",
+   tags:["165Hz","1ms respuesta","G-Sync","HDR400"],
+   img:"https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:7,nombre:"Headset Gaming Kraken",marca:"Razer",cat:"gaming",precio:1199,precioOrig:0,estrellas:4,oferta:false,nuevo:false,
+   desc:"Audífonos gaming con drivers de 50mm, micrófono retráctil con cancelación de ruido, almohadillas de gel refrigerante y compatibilidad multiplataforma.",
+   tags:["50mm Drivers","Micrófono ANC","Gel Cooling","Multiplataforma"],
+   img:"https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── CELULARES ── */
+  {id:8,nombre:"iPhone 15 Pro Max",marca:"Apple",cat:"celulares",precio:24999,precioOrig:27000,estrellas:5,oferta:true,nuevo:false,
+   desc:"El iPhone más avanzado con chip A17 Pro, cámara de 48MP con zoom óptico 5x, titanio de grado aeroespacial, Dynamic Island y USB-C. Pantalla ProMotion 120Hz.",
+   tags:["Chip A17 Pro","48MP Zoom 5x","USB-C","Titanio"],
+   img:"https://images.pexels.com/photos/18525574/pexels-photo-18525574.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:9,nombre:"Samsung Galaxy S24 Ultra",marca:"Samsung",cat:"celulares",precio:19999,precioOrig:22000,estrellas:5,oferta:true,nuevo:false,
+   desc:"El Galaxy más potente con S Pen integrado, cámara de 200MP, chip Snapdragon 8 Gen 3, pantalla Dynamic AMOLED de 6.8'' y batería de 5000mAh.",
+   tags:["S Pen","200MP","5000mAh","Titanio"],
+   img:"https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:10,nombre:"Google Pixel 8 Pro",marca:"Google",cat:"celulares",precio:14999,precioOrig:16500,estrellas:5,oferta:false,nuevo:false,
+   desc:"Pixel 8 Pro con chip Google Tensor G3, cámara de 50MP con Magic Eraser, pantalla LTPO de 6.7'' a 120Hz, 7 años de actualizaciones y temperatura corporal.",
+   tags:["Tensor G3","50MP","7 años updates","Android puro"],
+   img:"https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:11,nombre:"Xiaomi 14 Ultra",marca:"Xiaomi",cat:"celulares",precio:16999,precioOrig:19000,estrellas:5,oferta:true,nuevo:true,
+   desc:"Flagship de Xiaomi con cámara Leica de 50MP, chip Snapdragon 8 Gen 3, pantalla AMOLED de 6.73'' a 120Hz, carga rápida de 90W y batería de 5000mAh.",
+   tags:["Leica 50MP","Snapdragon 8 Gen 3","Carga 90W","5000mAh"],
+   img:"https://images.pexels.com/photos/47261/pexels-photo-47261.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:12,nombre:"Motorola Edge 50 Pro",marca:"Motorola",cat:"celulares",precio:6999,precioOrig:0,estrellas:4,oferta:false,nuevo:false,
+   desc:"Celular con pantalla OLED de 6.7'', Snapdragon 7s Gen 2, cámara de 50MP con OIS, carga inalámbrica de 15W y resistencia al agua IP68.",
+   tags:["OLED 6.7''","50MP OIS","IP68","Carga 68W"],
+   img:"https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── LAPTOPS ── */
+  {id:13,nombre:"MacBook Air M3",marca:"Apple",cat:"laptops",precio:26999,precioOrig:29999,estrellas:5,oferta:true,nuevo:false,
+   desc:"La laptop más delgada de Apple con chip M3, pantalla Liquid Retina de 13.6'', hasta 18 horas de batería, 8GB RAM y SSD de 256GB. Sin ventilador.",
+   tags:["Chip M3","Liquid Retina","18h batería","Sin ventilador"],
+   img:"https://images.pexels.com/photos/812264/pexels-photo-812264.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:14,nombre:"HP Pavilion Ryzen 7",marca:"HP",cat:"laptops",precio:13999,precioOrig:16000,estrellas:4,oferta:true,nuevo:false,
+   desc:"Laptop con procesador AMD Ryzen 7, 16GB RAM, SSD 512GB, pantalla Full HD 15.6'' antirreflejo y Windows 11 Home. Ideal para trabajo y diseño.",
+   tags:["Ryzen 7","16GB RAM","512GB SSD","Full HD 15.6''"],
+   img:"https://images.pexels.com/photos/1229861/pexels-photo-1229861.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:15,nombre:"Asus ROG Strix G16",marca:"Asus",cat:"laptops",precio:24999,precioOrig:28000,estrellas:5,oferta:true,nuevo:false,
+   desc:"Laptop gaming con Intel Core i9, RTX 4070, 16GB RAM DDR5, SSD NVMe de 1TB, pantalla QHD 240Hz y sistema de enfriamiento ROG.",
+   tags:["RTX 4070","Core i9","240Hz QHD","ROG Cooling"],
+   img:"https://images.pexels.com/photos/2047905/pexels-photo-2047905.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:16,nombre:"Lenovo ThinkPad X1 Carbon",marca:"Lenovo",cat:"laptops",precio:21999,precioOrig:0,estrellas:5,oferta:false,nuevo:false,
+   desc:"Laptop empresarial ultradelgada con Intel Core i7, 16GB RAM, SSD 512GB, pantalla IPS 14'' 2K, lector de huellas y certificación militar MIL-STD.",
+   tags:["Core i7","MIL-STD","2K IPS 14''","Windows 11 Pro"],
+   img:"https://images.pexels.com/photos/7974/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── AUDIO ── */
+  {id:17,nombre:"AirPods Pro 2",marca:"Apple",cat:"audio",precio:5999,precioOrig:6999,estrellas:5,oferta:true,nuevo:false,
+   desc:"Audífonos true wireless con cancelación activa de ruido de siguiente nivel, chip H2, audio espacial personalizado, hasta 30h de batería con el estuche.",
+   tags:["ANC Adaptativo","Chip H2","30h total","IPX4"],
+   img:"https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:18,nombre:"Sony WH-1000XM5",marca:"Sony",cat:"audio",precio:6499,precioOrig:7500,estrellas:5,oferta:true,nuevo:false,
+   desc:"Los mejores audífonos over-ear con cancelación de ruido del mundo. 30 horas de batería, micrófono con IA para llamadas, carga rápida y audio LDAC Hi-Res.",
+   tags:["ANC Premier","30h batería","Mic con IA","LDAC Hi-Res"],
+   img:"https://images.pexels.com/photos/279906/pexels-photo-279906.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:19,nombre:"Bocina JBL Charge 5",marca:"JBL",cat:"audio",precio:2499,precioOrig:2999,estrellas:5,oferta:false,nuevo:false,
+   desc:"Bocina portátil resistente al agua IP67, sonido poderoso con bajos profundos, 20 horas de batería, función de carga para dispositivos y PartyBoost.",
+   tags:["IP67","20h batería","Carga externa","PartyBoost"],
+   img:"https://images.pexels.com/photos/4158/apple-iphone-smartphone-desk.jpg?auto=compress&cs=tinysrgb&w=600"},
+  {id:20,nombre:"Bose QuietComfort Ultra",marca:"Bose",cat:"audio",precio:6999,precioOrig:7800,estrellas:5,oferta:false,nuevo:true,
+   desc:"Audífonos premium con cancelación de ruido Bose y audio espacial inmersivo. 24 horas de batería, modo Aware para escuchar el entorno y diseño plegable.",
+   tags:["ANC Bose","Audio Espacial","24h batería","Modo Aware"],
+   img:"https://images.pexels.com/photos/577769/pexels-photo-577769.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:21,nombre:"Bocina Marshall Emberton II",marca:"Marshall",cat:"audio",precio:2199,precioOrig:0,estrellas:4,oferta:false,nuevo:false,
+   desc:"Bocina portátil con sonido Marshall inconfundible, resistencia IP67, 30 horas de batería, Bluetooth 5.1 y diseño icónico de cuero vegano.",
+   tags:["30h batería","IP67","Sonido Marshall","Bluetooth 5.1"],
+   img:"https://images.pexels.com/photos/1279107/pexels-photo-1279107.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── HOGAR ── */
+  {id:22,nombre:"Echo Show 10 (3ra gen)",marca:"Amazon",cat:"hogar",precio:3499,precioOrig:4200,estrellas:4,oferta:true,nuevo:false,
+   desc:"Pantalla inteligente con Alexa, pantalla HD giratoria de 10'', cámara de 13MP para videollamadas, control de smart home y Zigbee integrado.",
+   tags:["Pantalla 10'' HD","Cámara 13MP","Alexa","Zigbee"],
+   img:"https://images.pexels.com/photos/701877/pexels-photo-701877.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:23,nombre:"Cámara de Seguridad 4K",marca:"Xiaomi",cat:"hogar",precio:1299,precioOrig:1599,estrellas:4,oferta:false,nuevo:false,
+   desc:"Cámara IP exterior con resolución 4K, visión nocturna a color, detección de personas con IA, rotación 360 grados y almacenamiento en la nube o SD.",
+   tags:["4K","Visión nocturna color","IA detección","360°"],
+   img:"https://images.pexels.com/photos/4158/apple-iphone-smartphone-desk.jpg?auto=compress&cs=tinysrgb&w=600"},
+  {id:24,nombre:"Robot Aspirador LiDAR",marca:"Xiaomi",cat:"hogar",precio:3999,precioOrig:5200,estrellas:5,oferta:true,nuevo:false,
+   desc:"Robot aspirador y trapeador con mapeo láser LiDAR, planificación de rutas inteligente, succión de 4000 Pa, vaciado automático y control por app.",
+   tags:["LiDAR","4000 Pa","Mapeo inteligente","App control"],
+   img:"https://images.pexels.com/photos/3682637/pexels-photo-3682637.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:25,nombre:"Foco LED Inteligente",marca:"Philips",cat:"hogar",precio:349,precioOrig:499,estrellas:4,oferta:true,nuevo:false,
+   desc:"Foco inteligente compatible con Alexa y Google Home, 16 millones de colores, regulable, control por voz o app, bajo consumo y hasta 25,000 horas.",
+   tags:["16M colores","Control por voz","App","Bajo consumo"],
+   img:"https://images.pexels.com/photos/577514/pexels-photo-577514.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:26,nombre:"Cerradura Smart Samsung",marca:"Samsung",cat:"hogar",precio:2499,precioOrig:0,estrellas:4,oferta:false,nuevo:false,
+   desc:"Cerradura inteligente con huella digital, código, tarjeta RFID y app móvil. Registro de accesos, modo vacaciones y batería de hasta 1 año.",
+   tags:["Huella digital","App móvil","RFID","Registro accesos"],
+   img:"https://images.pexels.com/photos/279810/pexels-photo-279810.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── FOTOGRAFÍA ── */
+  {id:27,nombre:"Canon EOS R50",marca:"Canon",cat:"fotografia",precio:14999,precioOrig:17000,estrellas:5,oferta:true,nuevo:false,
+   desc:"Cámara mirrorless con sensor APS-C de 24.2MP, video 4K sin recorte, enfoque automático dual pixel con seguimiento de ojos y animales, pantalla abatible.",
+   tags:["24.2MP APS-C","4K sin recorte","Eye AF","Pantalla abatible"],
+   img:"https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:28,nombre:"Sony Alpha a7 IV",marca:"Sony",cat:"fotografia",precio:34999,precioOrig:38000,estrellas:5,oferta:false,nuevo:false,
+   desc:"Cámara mirrorless full frame con sensor BSI-CMOS de 33MP, video 4K 60fps, estabilización de 5 ejes, enfoque con IA y batería de larga duración.",
+   tags:["33MP Full Frame","4K 60fps","IBIS 5 ejes","AF con IA"],
+   img:"https://images.pexels.com/photos/1714204/pexels-photo-1714204.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:29,nombre:"GoPro Hero 12 Black",marca:"GoPro",cat:"fotografia",precio:7999,precioOrig:9500,estrellas:5,oferta:true,nuevo:false,
+   desc:"Cámara de acción con video 5.3K, foto de 27MP, estabilización HyperSmooth 6.0, resistencia al agua hasta 10m, carga magnética y batería mejorada.",
+   tags:["5.3K Video","27MP","10m waterproof","HyperSmooth 6.0"],
+   img:"https://images.pexels.com/photos/243757/pexels-photo-243757.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:30,nombre:"DJI Mini 4 Pro",marca:"DJI",cat:"fotografia",precio:18999,precioOrig:21000,estrellas:5,oferta:false,nuevo:true,
+   desc:"Dron ultraligero bajo 249g con cámara 4K 60fps, HDR vertical, evitación de obstáculos omnidireccional, hasta 34 min de vuelo y transmisión a 20km.",
+   tags:["249g ultraligero","4K 60fps HDR","Evitación obstáculos","20km transmisión"],
+   img:"https://images.pexels.com/photos/336232/pexels-photo-336232.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── OFICINA ── */
+  {id:31,nombre:"iPad Pro M4 11''",marca:"Apple",cat:"oficina",precio:19999,precioOrig:22000,estrellas:5,oferta:true,nuevo:true,
+   desc:"La tablet más potente de Apple con chip M4, pantalla OLED Ultra Retina XDR de 11'', Apple Pencil Pro compatible, Face ID y conectividad Wi-Fi 6E.",
+   tags:["Chip M4","OLED Ultra Retina","Apple Pencil Pro","Wi-Fi 6E"],
+   img:"https://images.pexels.com/photos/4792733/pexels-photo-4792733.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:32,nombre:"Samsung Tab S9 Ultra",marca:"Samsung",cat:"oficina",precio:16999,precioOrig:19000,estrellas:5,oferta:false,nuevo:false,
+   desc:"Tablet con pantalla Dynamic AMOLED 2X de 14.6'', Snapdragon 8 Gen 2, 12GB RAM, 256GB almacenamiento, S Pen incluido y certificación IP68.",
+   tags:["AMOLED 14.6''","S Pen incluido","IP68","Snapdragon 8 Gen 2"],
+   img:"https://images.pexels.com/photos/1544947/pexels-photo-1544947.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:33,nombre:"Monitor Curvo 32'' 4K",marca:"LG",cat:"oficina",precio:8999,precioOrig:10500,estrellas:4,oferta:true,nuevo:false,
+   desc:"Monitor curvo UltraWide 4K de 32'', panel IPS con 99% sRGB, HDR10, 60Hz, USB-C con 90W de potencia y soporte ergonómico ajustable.",
+   tags:["4K UHD","Curvo IPS","USB-C 90W","HDR10"],
+   img:"https://images.pexels.com/photos/1714204/pexels-photo-1714204.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:34,nombre:"Webcam Logitech Brio 4K",marca:"Logitech",cat:"oficina",precio:3499,precioOrig:4200,estrellas:5,oferta:false,nuevo:false,
+   desc:"Webcam 4K Ultra HD con HDR, zoom 5x, enfoque automático, compatible con Windows Hello, micrófono con supresión de ruido y campo visual 90 grados.",
+   tags:["4K HDR","Zoom 5x","Windows Hello","Mic ANC"],
+   img:"https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:35,nombre:"Impresora HP LaserJet Pro",marca:"HP",cat:"oficina",precio:3299,precioOrig:3999,estrellas:4,oferta:false,nuevo:false,
+   desc:"Impresora láser monocromática con Wi-Fi, impresión a doble cara automática, hasta 30ppm, pantalla LCD y compatible con HP Smart App.",
+   tags:["30ppm","Wi-Fi","Doble cara","App HP Smart"],
+   img:"https://images.pexels.com/photos/4792733/pexels-photo-4792733.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── DEPORTE ── */
+  {id:36,nombre:"Apple Watch Ultra 2",marca:"Apple",cat:"deporte",precio:14999,precioOrig:16500,estrellas:5,oferta:true,nuevo:false,
+   desc:"El Apple Watch más resistente con caja de titanio, GPS de doble frecuencia, hasta 60h de batería, profundidad hasta 100m y pantalla más brillante.",
+   tags:["Titanio","GPS doble","60h batería","100m waterproof"],
+   img:"https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:37,nombre:"Garmin Fenix 7X Solar",marca:"Garmin",cat:"deporte",precio:8999,precioOrig:10500,estrellas:5,oferta:false,nuevo:false,
+   desc:"Reloj GPS multideporte con carga solar, más de 40 apps deportivas, monitoreo de salud avanzado, barómeto, brújula, altímetro y hasta 37 días de batería.",
+   tags:["Carga solar","GPS","37 días batería","40+ deportes"],
+   img:"https://images.pexels.com/photos/267394/pexels-photo-267394.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:38,nombre:"Auriculares Running Sony",marca:"Sony",cat:"deporte",precio:1799,precioOrig:2200,estrellas:4,oferta:false,nuevo:false,
+   desc:"Audífonos deportivos open-ear con tecnología de conducción ósea, resistentes al sudor IP55, 9 horas de batería y diseño que no cae durante el ejercicio.",
+   tags:["Open-ear","IP55","9h batería","Conducción ósea"],
+   img:"https://images.pexels.com/photos/3587477/pexels-photo-3587477.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:39,nombre:"Báscula Inteligente Xiaomi",marca:"Xiaomi",cat:"deporte",precio:599,precioOrig:799,estrellas:4,oferta:true,nuevo:false,
+   desc:"Báscula con análisis de composición corporal: peso, IMC, grasa, músculo, agua y hueso. Conectividad Bluetooth, app Mi Fit y hasta 16 usuarios.",
+   tags:["13 métricas","Bluetooth","16 usuarios","App Mi Fit"],
+   img:"https://images.pexels.com/photos/3683074/pexels-photo-3683074.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── BELLEZA ── */
+  {id:40,nombre:"Secadora Supersónica",marca:"Dyson",cat:"belleza",precio:8999,precioOrig:10500,estrellas:5,oferta:true,nuevo:false,
+   desc:"Secadora de cabello con motor Dyson digital, tecnología de control de calor inteligente para no dañar el cabello, 3 velocidades y 4 temperaturas. Incluye accesorios magnéticos.",
+   tags:["Motor Dyson V9","Control de calor","3 velocidades","Accesorios mag."],
+   img:"https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:41,nombre:"Alisador Airwrap",marca:"Dyson",cat:"belleza",precio:12999,precioOrig:15000,estrellas:5,oferta:true,nuevo:false,
+   desc:"Estilizador multifuncional que alisa, riza y da volumen usando flujo de aire. No usa calor extremo, protegiendo el cabello. Incluye 6 accesorios intercambiables.",
+   tags:["Efecto Coanda","6 accesorios","Sin calor extremo","Sin frizz"],
+   img:"https://images.pexels.com/photos/3993456/pexels-photo-3993456.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:42,nombre:"Depiladora Eléctrica Braun",marca:"Braun",cat:"belleza",precio:1499,precioOrig:1999,estrellas:4,oferta:true,nuevo:false,
+   desc:"Depiladora inalámbrica con 40 pinzas de precisión, resistente al agua para uso en la ducha, tecnología SoftLift para vello corto y cabezal intercambiable.",
+   tags:["40 pinzas","Uso en ducha","SoftLift","Inalámbrica"],
+   img:"https://images.pexels.com/photos/3738349/pexels-photo-3738349.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:43,nombre:"Limpiador Facial Sónico",marca:"Foreo",cat:"belleza",precio:2199,precioOrig:2800,estrellas:5,oferta:false,nuevo:true,
+   desc:"Dispositivo de limpieza facial con tecnología T-Sonic, 16 intensidades, silicona medical grade, resistente al agua y hasta 420 usos por carga.",
+   tags:["T-Sonic 16 niveles","Silicona médica","420 usos/carga","IPX7"],
+   img:"https://images.pexels.com/photos/3735657/pexels-photo-3735657.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:44,nombre:"Masajeador Facial LED",marca:"NuFace",cat:"belleza",precio:3499,precioOrig:4200,estrellas:4,oferta:false,nuevo:false,
+   desc:"Dispositivo de microcorriente y luz LED roja para reafirmar y tonificar el rostro. Clínicamente probado para reducir líneas de expresión en 5 minutos diarios.",
+   tags:["Microcorriente","Luz LED roja","5 min/día","Clínicamente probado"],
+   img:"https://images.pexels.com/photos/3764013/pexels-photo-3764013.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── MODA ── */
+  {id:45,nombre:"Smartwatch Fossil Gen 6",marca:"Fossil",cat:"moda",precio:4999,precioOrig:6200,estrellas:4,oferta:true,nuevo:false,
+   desc:"Smartwatch de lujo con Wear OS, procesador Snapdragon Wear 4100+, monitor cardíaco, GPS, batería de 24h y correa intercambiable de piel genuina.",
+   tags:["Wear OS","Piel genuina","GPS","Monitor cardíaco"],
+   img:"https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:46,nombre:"Lentes de Sol Inteligentes",marca:"Bose",cat:"moda",precio:3999,precioOrig:4800,estrellas:4,oferta:false,nuevo:true,
+   desc:"Lentes de sol con altavoces integrados, micrófono para llamadas, batería de 5.5h, conexión Bluetooth 5.1 y marco ultraligero de acetato italiano.",
+   tags:["Altavoces integrados","5.5h batería","Bluetooth 5.1","Acetato italiano"],
+   img:"https://images.pexels.com/photos/205926/pexels-photo-205926.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:47,nombre:"Mochila Tech Slim",marca:"Samsonite",cat:"moda",precio:1799,precioOrig:2200,estrellas:5,oferta:true,nuevo:false,
+   desc:"Mochila ultradelgada con compartimento acolchado para laptop 15'', puerto de carga USB externo, tela resistente al agua y organizador de accesorios tech.",
+   tags:["Laptop 15''","Puerto USB","Resistente al agua","Organizador tech"],
+   img:"https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:48,nombre:"Cartera RFID Minimalista",marca:"Bellroy",cat:"moda",precio:899,precioOrig:1100,estrellas:5,oferta:false,nuevo:false,
+   desc:"Cartera ultradelgada con protección RFID, capacidad para 12 tarjetas, billete y monedas. Fabricada en cuero de curtición vegetal certificado.",
+   tags:["Protección RFID","12 tarjetas","Cuero vegetal","Ultrafina"],
+   img:"https://images.pexels.com/photos/936137/pexels-photo-936137.jpeg?auto=compress&cs=tinysrgb&w=600"},
+
+  /* ── ACCESORIOS ── */
+  {id:49,nombre:"Cargador GaN 100W Anker",marca:"Anker",cat:"accesorios",precio:699,precioOrig:899,estrellas:5,oferta:true,nuevo:false,
+   desc:"Cargador compacto GaN de 100W con 4 puertos (2 USB-C + 2 USB-A), carga simultánea de hasta 4 dispositivos, PowerIQ 4.0 y protección contra sobrecalentamiento.",
+   tags:["100W GaN","4 puertos","PowerIQ 4.0","Protección multi"],
+   img:"https://images.pexels.com/photos/4526414/pexels-photo-4526414.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:50,nombre:"Hub USB-C 10 en 1",marca:"Logitech",cat:"accesorios",precio:1099,precioOrig:1400,estrellas:5,oferta:false,nuevo:false,
+   desc:"Hub USB-C con HDMI 4K, 3 USB-A 3.0, lector SD/microSD, USB-C con carga pass-through de 100W, Ethernet Gigabit y Audio 3.5mm. Compatible con Mac y Windows.",
+   tags:["HDMI 4K","Ethernet Gigabit","100W pass-through","10 en 1"],
+   img:"https://images.pexels.com/photos/4219654/pexels-photo-4219654.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:51,nombre:"Power Bank 20,000mAh",marca:"Anker",cat:"accesorios",precio:799,precioOrig:999,estrellas:5,oferta:true,nuevo:false,
+   desc:"Batería portátil de 20,000mAh con carga rápida de 22.5W, 2 puertos USB-A + 1 USB-C, pantalla LED de nivel de batería y carga inalámbrica de 10W.",
+   tags:["20,000mAh","Carga 22.5W","Inalámbrica 10W","Display LED"],
+   img:"https://images.pexels.com/photos/4219654/pexels-photo-4219654.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:52,nombre:"Cable USB-C Premium 2m",marca:"Anker",cat:"accesorios",precio:299,precioOrig:399,estrellas:4,oferta:false,nuevo:false,
+   desc:"Cable USB-C a USB-C de 2m con transferencia de datos a 480Mbps, carga rápida de 60W, nylon trenzado de alta resistencia y conector reforzado con metal.",
+   tags:["60W carga rápida","480Mbps","2 metros","Nylon trenzado"],
+   img:"https://images.pexels.com/photos/4219654/pexels-photo-4219654.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:53,nombre:"Soporte Laptop Aluminio",marca:"Logitech",cat:"accesorios",precio:599,precioOrig:799,estrellas:5,oferta:true,nuevo:false,
+   desc:"Soporte plegable de aluminio con 6 niveles de altura ajustable, ventilación mejorada, base antideslizante y compatible con laptops de 10'' a 17''.",
+   tags:["6 alturas","Aluminio","Antideslizante","10'' a 17''"],
+   img:"https://images.pexels.com/photos/4792509/pexels-photo-4792509.jpeg?auto=compress&cs=tinysrgb&w=600"}
+];
+
+/* ─── RENDER ─── */
+function renderGrid(lista, contenedorId){
+  var cont=document.getElementById(contenedorId);
+  cont.innerHTML="";
+  for(var i=0;i<lista.length;i++){
+    var p=lista[i];
+    var descuento=p.precioOrig>0?Math.round((1-p.precio/p.precioOrig)*100):0;
+    var estrellas="";
+    for(var s=0;s<5;s++) estrellas+=s<p.estrellas?"★":"☆";
+    var div=document.createElement("div");
+    div.className="card";
+    div.setAttribute("onclick","verProducto("+p.id+")");
+    var badge=descuento>0?'<div class="card-badge">−'+descuento+'%</div>':"";
+    var badgeNuevo=p.nuevo?'<div class="card-new">NUEVO</div>':"";
+    var precioOrig=p.precioOrig>0?'<span class="card-precio-original">$'+p.precioOrig.toLocaleString('es-MX')+'</span>':"";
+    div.innerHTML=
+      '<div class="card-img-wrap">'+badge+badgeNuevo+
+        '<img src="'+p.img+'" alt="'+p.nombre+'" loading="lazy">'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<div class="card-marca">'+p.marca+'</div>'+
+        '<div class="card-nombre">'+p.nombre+'</div>'+
+        '<div class="card-estrellas">'+estrellas+' <span>('+p.estrellas+'.0)</span></div>'+
+        '<div style="display:flex;align-items:baseline;gap:4px;">'+
+          '<span class="card-precio">$'+p.precio.toLocaleString('es-MX')+'</span>'+precioOrig+
+        '</div>'+
+        '<button class="btn-add" onclick="event.stopPropagation();agregar('+p.id+')">Agregar al carrito</button>'+
+      '</div>';
+    cont.appendChild(div);
+  }
+}
+
+function initRender(){
+  var ofertas=productos.filter(function(p){return p.oferta;});
+  renderGrid(ofertas,"gridOfertas");
+  renderGrid(productos,"gridTodos");
+}
+
+/* ─── FILTROS ─── */
+function filtrar(cat, btn){
+  filtroActivo=cat;
+  marcaActiva="";
+  document.querySelectorAll(".filtro-btn").forEach(function(b){b.classList.remove("active");});
+  document.querySelectorAll(".marca-chip").forEach(function(b){b.classList.remove("active");});
+  if(btn) btn.classList.add("active");
+  aplicarFiltros();
+}
+
+function filtrarMarca(marca, chip){
+  marcaActiva= marcaActiva===marca?"":marca;
+  filtroActivo="todos";
+  document.querySelectorAll(".filtro-btn").forEach(function(b){b.classList.remove("active");});
+  document.querySelectorAll(".marca-chip").forEach(function(b){b.classList.remove("active");});
+  document.querySelector(".filtro-btn").classList.add("active");
+  if(marcaActiva) chip.classList.add("active");
+  aplicarFiltros();
+}
+
+function buscar(){ aplicarFiltros(); }
+
+function aplicarFiltros(){
+  var q=document.getElementById("buscador").value.toLowerCase().trim();
+  var resultado=productos.filter(function(p){
+    var matchCat=filtroActivo==="todos"||p.cat===filtroActivo;
+    var matchMarca=!marcaActiva||p.marca===marcaActiva;
+    var matchQ=!q||p.nombre.toLowerCase().indexOf(q)>-1||p.marca.toLowerCase().indexOf(q)>-1||p.cat.toLowerCase().indexOf(q)>-1;
+    return matchCat&&matchMarca&&matchQ;
+  });
+
+  var titulo=document.getElementById("tituloSeccion");
+  var sin=document.getElementById("sinResultados");
+  var banner=document.getElementById("promoBanner");
+
+  if(filtroActivo!=="todos"||marcaActiva||q){
+    document.getElementById("secOferta").style.display="none";
+    document.getElementById("seccionMarcas").style.display=filtroActivo==="todos"&&!q?"block":"none";
+    if(banner) banner.style.display="none";
+    var label=marcaActiva?("◈ "+marcaActiva):q?('Resultados: "'+q+'"'):("◇ "+filtroActivo.charAt(0).toUpperCase()+filtroActivo.slice(1));
+    titulo.innerHTML='<span class="sec-icon">◇</span>'+label+' <span style="color:#AAA;font-size:14px;font-weight:500;">('+resultado.length+')</span>';
+  } else {
+    document.getElementById("secOferta").style.display="block";
+    document.getElementById("seccionMarcas").style.display="block";
+    if(banner) banner.style.display="flex";
+    titulo.innerHTML='<span class="sec-icon">◇</span>Todos los productos';
+  }
+
+  renderGrid(resultado,"gridTodos");
+  sin.style.display=resultado.length===0?"block":"none";
+}
+
+/* ─── DETALLE PRODUCTO ─── */
+function verProducto(id){
+  for(var i=0;i<productos.length;i++){
+    if(productos[i].id===id){ productoActual=productos[i]; break; }
+  }
+  var p=productoActual;
+  document.getElementById("mpImg").src=p.img;
+  document.getElementById("mpImg").alt=p.nombre;
+  document.getElementById("mpMarca").innerText=p.marca;
+  document.getElementById("mpNombre").innerText=p.nombre;
+  var estrellas="";
+  for(var s=0;s<5;s++) estrellas+=s<p.estrellas?"★":"☆";
+  document.getElementById("mpEstrellas").innerText=estrellas+" ("+p.estrellas+".0)";
+  document.getElementById("mpPrecio").innerText="$"+p.precio.toLocaleString('es-MX')+" MXN";
+  if(p.precioOrig>0){
+    document.getElementById("mpPrecioOrig").innerText="Antes: $"+p.precioOrig.toLocaleString('es-MX');
+    document.getElementById("mpPrecioOrig").style.display="block";
+  } else {
+    document.getElementById("mpPrecioOrig").style.display="none";
+  }
+  var html="";
+  for(var t=0;t<p.tags.length;t++) html+='<span class="tag">'+p.tags[t]+'</span>';
+  document.getElementById("mpTags").innerHTML=html;
+  document.getElementById("mpDesc").innerText=p.desc;
+  document.getElementById("mpBtnAgregar").onclick=function(){ agregar(productoActual.id); cerrarProducto(); };
+  document.getElementById("modalProducto").classList.add("active");
+}
+function cerrarProducto(){ document.getElementById("modalProducto").classList.remove("active"); }
+
+/* ─── CARRITO ─── */
+function agregar(id){
+  for(var i=0;i<productos.length;i++){
+    if(productos[i].id===id){ carrito.push(productos[i]); break; }
+  }
+  guardar(); mostrarToast("✦ Producto agregado al carrito");
+}
+function eliminar(i){ carrito.splice(i,1); guardar(); }
+function guardar(){
+  localStorage.setItem("carrito_angelita",JSON.stringify(carrito));
+  renderCarrito();
+}
+function renderCarrito(){
+  var items=document.getElementById("cartItems");
+  items.innerHTML=""; var total=0;
+  for(var i=0;i<carrito.length;i++){
+    total+=carrito[i].precio;
+    items.innerHTML+='<div class="cart-item">'+
+      '<span>'+carrito[i].nombre+'</span>'+
+      '<span class="item-price">$'+carrito[i].precio.toLocaleString('es-MX')+'</span>'+
+      '<button class="btn-remove" onclick="eliminar('+i+')">✕</button></div>';
+  }
+  document.getElementById("cart-count").innerText=carrito.length;
+  document.getElementById("subtotal").innerText="$"+total.toLocaleString('es-MX');
+  document.getElementById("total").innerText=total.toLocaleString('es-MX');
+  document.getElementById("btnPagar").disabled=carrito.length===0;
+}
+function toggleCart(){
+  document.getElementById("cartPanel").classList.toggle("active");
+  document.getElementById("overlayBg").classList.toggle("active");
+}
+function vaciar(){ carrito=[]; guardar(); mostrarToast("Carrito vaciado"); }
+
+/* ─── PAGO ─── */
+function abrirPago(){
+  var total=0;
+  for(var i=0;i<carrito.length;i++) total+=carrito[i].precio;
+  var html="";
+  for(var i=0;i<carrito.length;i++)
+    html+='<div class="resumen-item"><span>'+carrito[i].nombre+'</span><span>$'+carrito[i].precio.toLocaleString('es-MX')+'</span></div>';
+  html+='<div class="resumen-total"><span>Total a pagar</span><span>$'+total.toLocaleString('es-MX')+'</span></div>';
+  document.getElementById("resumenModal").innerHTML=html;
+  document.getElementById("modalPago").classList.add("active");
+  document.getElementById("cartPanel").classList.remove("active");
+  document.getElementById("overlayBg").classList.remove("active");
+}
+function cerrarPago(){ document.getElementById("modalPago").classList.remove("active"); limpiarErrores(); }
+
+function actualizarPreview(){
+  var t=document.getElementById("titular").value||"NOMBRE APELLIDO";
+  document.getElementById("titularPreview").innerText=t.toUpperCase().slice(0,22);
+}
+function formatearNumero(input){
+  var v=input.value.replace(/\D/g,"").slice(0,16);
+  input.value=v.replace(/(.{4})/g,"$1 ").trim();
+  var pr=input.value||"•••• •••• •••• ••••";
+  while(pr.replace(/\s/g,"").length<16) pr+="•";
+  document.getElementById("numPreview").innerText=pr.slice(0,19);
+  detectarMarca();
+}
+function formatearFecha(input){
+  var v=input.value.replace(/\D/g,"");
+  if(v.length>=2) v=v.slice(0,2)+"/"+v.slice(2,4);
+  input.value=v;
+  document.getElementById("fechaPreview").innerText=input.value||"MM/AA";
+}
+function detectarMarca(){
+  var n=document.getElementById("numTarjeta").value.replace(/\s/g,"");
+  var m="TARJETA";
+  if(/^4/.test(n)) m="VISA";
+  else if(/^5[1-5]/.test(n)) m="MASTERCARD";
+  else if(/^3[47]/.test(n)) m="AMEX";
+  document.getElementById("cardBrand").innerText=m;
+}
+function limpiarErrores(){
+  var e=document.querySelectorAll(".error-msg");
+  for(var i=0;i<e.length;i++) e[i].style.display="none";
+  var inp=document.querySelectorAll(".form-group input");
+  for(var i=0;i<inp.length;i++) inp[i].style.borderColor="";
+}
+function marcarError(f,m){ document.getElementById(f).style.borderColor="#CC3333"; document.getElementById(m).style.display="block"; }
+function validarFormulario(){
+  limpiarErrores(); var ok=true;
+  var titular=document.getElementById("titular").value.trim();
+  var email=document.getElementById("email").value.trim();
+  var num=document.getElementById("numTarjeta").value.replace(/\s/g,"");
+  var fecha=document.getElementById("fechaVenc").value.trim();
+  var cvv=document.getElementById("cvv").value.trim();
+  if(titular.length<3){ marcarError("titular","err-titular"); ok=false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ marcarError("email","err-email"); ok=false; }
+  if(num.length!==16){ marcarError("numTarjeta","err-num"); ok=false; }
+  if(!/^\d{2}\/\d{2}$/.test(fecha)){ marcarError("fechaVenc","err-fecha"); ok=false; }
+  if(cvv.length<3){ marcarError("cvv","err-cvv"); ok=false; }
+  return ok;
+}
+function procesarPago(){
+  if(!validarFormulario()) return;
+  var btn=document.querySelector(".btn-confirmar");
+  btn.disabled=true; btn.innerText="Procesando...";
+  setTimeout(function(){
+    var total=0;
+    for(var i=0;i<carrito.length;i++) total+=carrito[i].precio;
+    datosPago={
+      folio:"AS-"+Date.now(),
+      fecha:new Date().toLocaleString("es-MX"),
+      titular:document.getElementById("titular").value.trim(),
+      email:document.getElementById("email").value.trim(),
+      ultimos4:document.getElementById("numTarjeta").value.replace(/\s/g,"").slice(-4),
+      vencimiento:document.getElementById("fechaVenc").value.trim(),
+      items:carrito.slice(),total:total
+    };
+    btn.disabled=false; btn.innerText="Confirmar pago";
+    cerrarPago(); mostrarExito();
+  },1800);
+}
+function mostrarExito(){
+  document.getElementById("exitoDetalle").innerHTML=
+    "<b>Folio:</b> "+datosPago.folio+"<br>"+
+    "<b>Fecha:</b> "+datosPago.fecha+"<br>"+
+    "<b>Titular:</b> "+datosPago.titular+"<br>"+
+    "<b>Correo:</b> "+datosPago.email+"<br>"+
+    "<b>Tarjeta:</b> •••• •••• •••• "+datosPago.ultimos4+"<br>"+
+    "<b>Total pagado:</b> <span style='color:#C4766A;font-weight:800;'>$"+datosPago.total.toLocaleString('es-MX')+" MXN</span>";
+  document.getElementById("modalExito").classList.add("active");
+}
+function cerrarExito(){ document.getElementById("modalExito").classList.remove("active"); carrito=[]; guardar(); }
+
+/* ─── PDF ─── */
+function descargarComprobante(){
+  var doc=new window.jspdf.jsPDF();
+  var d=datosPago; var W=doc.internal.pageSize.getWidth();
+  // Header
+  doc.setFillColor(17,17,17); doc.rect(0,0,W,42,"F");
+  doc.setFillColor(212,175,55,0.15);
+  doc.setTextColor(196,118,106); doc.setFontSize(24); doc.setFont("helvetica","bold");
+  doc.text("AngelitaShopp",W/2,18,{align:"center"});
+  doc.setTextColor(212,160,150); doc.setFontSize(10); doc.setFont("helvetica","normal");
+  doc.text("Comprobante oficial de compra",W/2,28,{align:"center"});
+  doc.setTextColor(100,100,100); doc.setFontSize(9);
+  doc.text("angelitashopp.com — Tecnología & Estilo",W/2,35,{align:"center"});
+  // Badge aprobado
+  doc.setFillColor(20,100,50); doc.roundedRect(14,47,W-28,16,3,3,"F");
+  doc.setTextColor(255,255,255); doc.setFontSize(12); doc.setFont("helvetica","bold");
+  doc.text("PAGO APROBADO",W/2,57,{align:"center"});
+  var y=80;
+  function sec(t){
+    doc.setFillColor(248,245,235); doc.rect(14,y-6,W-28,11,"F");
+    doc.setDrawColor(233,30,140); doc.line(14,y+5,W-14,y+5);
+    doc.setTextColor(168,90,80); doc.setFontSize(9.5); doc.setFont("helvetica","bold");
+    doc.text(t.toUpperCase(),18,y+1); y+=12;
+  }
+  function fila(l,v){
+    doc.setFont("helvetica","normal");
+    doc.setTextColor(130,130,130); doc.setFontSize(10); doc.text(l+":",18,y);
+    doc.setTextColor(30,30,30); doc.text(String(v),82,y); y+=8;
+  }
+  sec("Información del pedido"); fila("Folio",d.folio); fila("Fecha y hora",d.fecha); y+=4;
+  sec("Datos del comprador"); fila("Titular",d.titular); fila("Correo",d.email); y+=4;
+  sec("Método de pago"); fila("Tarjeta","**** **** **** "+d.ultimos4); fila("Vencimiento",d.vencimiento); y+=4;
+  sec("Detalle de productos"); y+=3;
+  doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(100,100,100);
+  doc.text("PRODUCTO",18,y); doc.text("PRECIO",W-28,y,{align:"right"}); y+=2;
+  doc.setDrawColor(220,210,190); doc.line(14,y,W-14,y); y+=7;
+  doc.setFont("helvetica","normal"); doc.setTextColor(30,30,30);
+  for(var i=0;i<d.items.length;i++){
+    if(y>260){doc.addPage();y=20;}
+    doc.text((d.items[i].marca+" "+d.items[i].nombre).slice(0,55),18,y);
+    doc.text("$"+d.items[i].precio.toLocaleString('es-MX'),W-14,y,{align:"right"}); y+=7;
+  }
+  y+=4; doc.setDrawColor(200,190,160); doc.line(14,y,W-14,y); y+=8;
+  // Total box
+  doc.setFillColor(196,118,106); doc.roundedRect(14,y-5,W-28,16,3,3,"F");
+  doc.setTextColor(13,13,13); doc.setFont("helvetica","bold"); doc.setFontSize(13);
+  doc.text("TOTAL PAGADO:",20,y+6);
+  doc.text("$"+d.total.toLocaleString('es-MX')+" MXN",W-18,y+6,{align:"right"}); y+=24;
+  // Footer
+  doc.setFontSize(8.5); doc.setFont("helvetica","normal"); doc.setTextColor(180,180,180);
+  doc.text("Este documento es tu comprobante oficial de compra en AngelitaShopp.",W/2,y+5,{align:"center"});
+  doc.text("AngelitaShopp © 2026 — Todos los derechos reservados",W/2,y+12,{align:"center"});
+  doc.save("AngelitaShopp_"+d.folio+".pdf");
+  mostrarToast("✦ Comprobante descargado");
+  setTimeout(function(){ cerrarExito(); },1000);
+}
+
+/* ─── TOAST ─── */
+function mostrarToast(msg){
+  var t=document.getElementById("toast");
+  t.innerText=msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); },2600);
+}
+
+initRender();
+renderCarrito();
+</script>
+</body>
+</html>
